@@ -10,6 +10,7 @@ import { combatHtml, mapHtml, rewardHtml, panelHtml, shopHtml, titleHtml, endHtm
 import { sfx, setMuted, isMuted } from './audio.js';
 import { stageShot } from './shots.js';
 import { backdropSvg } from './backdrop.js';
+import { POTIONS, randomPotion, gainPotion, usePotion } from './potions.js';
 
 export function mulberry32(seed) {
   let a = seed >>> 0;
@@ -26,7 +27,7 @@ const G = {
   screen: 'title', prevScreen: 'map', seed: Number(params.get('seed')) || 20261213,
   rng: null, hp: 80, maxHp: 80, gold: 60, deck: [], relics: [], map: [],
   currentId: null, visited: [], combat: null, reward: null, shop: null,
-  event: null, roomKind: 'battle', lastGold: 0, log: '', banner: '',
+  event: null, roomKind: 'battle', lastGold: 0, log: '', banner: '', potions: [], potionCap: 3,
   floaters: [], shakeUid: null, sticky: false,
 };
 
@@ -36,6 +37,8 @@ export function newRun(seed) {
   G.hp = 80; G.maxHp = 80; G.gold = 60;
   G.deck = starterDeck();
   G.relics = [];
+  G.potionCap = 3;
+  G.potions = ['storm'];
   G.map = generateMap(G.rng);
   G.currentId = null; G.visited = [];
   G.combat = null; G.banner = ''; G.floaters = [];
@@ -48,6 +51,7 @@ function gainRelic(id) {
   G.relics.push(id);
   if (id === 'salt') { G.maxHp += 8; G.hp += 8; }
   if (id === 'wickoil') { G.hp = Math.min(G.maxHp, G.hp + 6); G.gold += 10; }
+  if (id === 'pockets') { G.potionCap = 4; gainPotion(G, randomPotion(G.rng)); }
 }
 
 function randomRelic() {
@@ -58,9 +62,16 @@ function randomRelic() {
 G.onCombatWon = function onCombatWon() {
   if (G.roomKind === 'boss') { G.screen = 'win'; return; }
   const elite = G.roomKind === 'elite';
-  const relic = elite ? randomRelic() : (G.rng() < 0.18 ? randomRelic() : null);
+  const boss1 = G.roomKind === 'boss1';
+  if (boss1) G.hp = Math.min(G.maxHp, G.hp + Math.round(G.maxHp * 0.25));
+  const relic = (elite || boss1) ? randomRelic() : (G.rng() < 0.18 ? randomRelic() : null);
   if (relic) gainRelic(relic);
-  G.reward = { choices: rewardPool(G.rng, 3, elite), relic };
+  let potion = null;
+  if ((elite || boss1 || G.rng() < 0.32)) {
+    const id = randomPotion(G.rng);
+    if (gainPotion(G, id)) potion = id;
+  }
+  G.reward = { choices: rewardPool(G.rng, 3, elite || boss1), relic, potion };
   G.screen = 'reward';
 };
 
@@ -80,6 +91,11 @@ const EVENTS = [
       { label: 'Ignite it (upgrade 2 cards, lose 6 HP)', run() { G.hp = Math.max(1, G.hp - 6); let n = 0; for (const c of G.deck) { if (!c.up && n < 2) { c.up = true; n++; } } return 'The fire forges your deck stronger.'; } },
       { label: 'Climb carefully (gain 25 gold)', run() { G.gold += 25; sfx.coin(); return 'You find a drowned purse on the landing.'; } },
     ] },
+  { title: "❓ The Potion Peddler's Ghost", body: 'A translucent peddler rattles a crate of glowing flasks. "One for the road, keeper?"',
+    choices: [
+      { label: 'Take 2 potions', run() { const got = []; for (let i = 0; i < 2; i++) { const id = randomPotion(G.rng); if (gainPotion(G, id)) got.push(`${POTIONS[id].icon} ${POTIONS[id].name}`); } return got.length ? `Your belt now holds ${got.join(' and ')}.` : 'Your potion belt is already full.'; } },
+      { label: 'Drink the glowing one (heal 16)', run() { G.hp = Math.min(G.maxHp, G.hp + 16); sfx.heal(); return 'It tastes of lightning and plums. You feel wonderful.'; } },
+    ] },
 ];
 
 export function enterRoom(node) {
@@ -87,10 +103,10 @@ export function enterRoom(node) {
   if (!G.visited.includes(node.id)) G.visited.push(node.id);
   G.roomKind = node.kind;
   G.banner = ''; G.floaters = [];
-  if (node.kind === 'battle' || node.kind === 'elite' || node.kind === 'boss') {
+  if (['battle', 'elite', 'boss', 'boss1'].includes(node.kind)) {
     startCombat(G, encounterFor(G.rng, node.row, node.kind));
     G.screen = 'combat';
-    G.banner = node.kind === 'boss' ? '🌩️ THE STORM WARDEN' : node.kind === 'elite' ? '👑 ELITE — relic at stake!' : '⚔️ Battle!';
+    G.banner = node.kind === 'boss' ? '🌩️ THE STORM WARDEN — FINAL BOSS' : node.kind === 'boss1' ? '⚓ THE DROWNED ADMIRAL — BOSS I' : node.kind === 'elite' ? '👑 ELITE — relic & potion at stake!' : '⚔️ Battle!';
   } else if (node.kind === 'rest') {
     G.screen = 'rest';
   } else if (node.kind === 'shop') {
@@ -184,6 +200,14 @@ document.getElementById('stage').addEventListener('click', (ev) => {
     if (c && c.selected >= 0) { playCard(G, c.selected, el.dataset.uid); render(); }
   }
   else if (action === 'endturn') { endTurn(G); render(); }
+  else if (action === 'potion') { if (usePotion(G, idx)) render(); }
+  else if (action === 'buypotion') {
+    if (G.gold >= 45 && G.potions.length < G.potionCap) {
+      G.gold -= 45; const id = randomPotion(G.rng); gainPotion(G, id); sfx.coin();
+      G.log = `Bought ${POTIONS[id].icon} ${POTIONS[id].name}.`;
+    }
+    render();
+  }
   else if (action === 'reward') {
     const id = G.reward.choices[idx];
     G.deck.push({ id, up: false });

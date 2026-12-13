@@ -71,7 +71,7 @@ export function damageEnemy(G, enemy, raw, opts = {}) {
   if (enemy.boss && !enemy.phase2 && enemy.hp > 0 && enemy.hp <= enemy.maxHp / 2) {
     enemy.phase2 = true;
     enemy.str += 3;
-    G.banner = '⚠️ THE WARDEN RAGES — +3 Strength!';
+    G.banner = `⚠️ ${enemy.name} RAGES — +3 Strength!`;
     sfx.hurt();
   }
   return dealt;
@@ -87,7 +87,8 @@ function chainLightning(G, target, base) {
 }
 
 function igniteOil(G, target, base) {
-  const bonus = G.relics.includes('embercore') ? 4 : 0;
+  const c = G.combat;
+  const bonus = (G.relics.includes('embercore') ? 4 : 0) + (c.powers.ember ? 4 : 0);
   G.banner = `🔥 OIL + FIRE — IGNITE ${base + bonus}!`;
   sfx.ignite();
   damageEnemy(G, target, base + bonus, {});
@@ -201,7 +202,9 @@ export function endTurn(G) {
   }
   if (G.hp <= 0) { c.over = true; G.screen = 'lose'; sfx.defeat(); return; }
   c.turn += 1;
-  c.block = c.powers.lantern ? 4 : 0;
+  c.block = (c.powers.lantern ? 4 : 0) + (G.relics.includes('ironkeel') ? 3 : 0);
+  if (c.powers.tide) for (const e of c.enemies) if (e.hp > 0) e.wet += 1;
+  if (c.powers.dawn) G.hp = Math.min(G.maxHp, G.hp + 3);
   c.energy = c.maxEnergy;
   if (c.heroWeak > 0) c.heroWeak -= 1;
   drawCards(G, 5);
@@ -217,7 +220,7 @@ export function checkCombatEnd(G) {
     c.over = true;
     const gold = c.enemies.reduce((sum, e) => sum + e.gold, 0);
     G.gold += gold;
-    G.hp = Math.min(G.maxHp, G.hp + 5 + (G.relics.includes('tidepearl') ? 3 : 0)); // lantern rekindles
+    G.hp = Math.min(G.maxHp, G.hp + 7 + (G.relics.includes('tidepearl') ? 3 : 0)); // lantern rekindles
     G.lastGold = gold;
     sfx.victory(); sfx.coin();
     G.onCombatWon();

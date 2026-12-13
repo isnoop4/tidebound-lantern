@@ -7,13 +7,14 @@
 A roguelike deckbuilder for the [make.fun best roguelike deckbuilder game bounty](https://make.fun/bounty/best-roguelike-deckbuilder-game-20261212-1600).
 You are the lantern-keeper climbing a flooded, storm-battered tower. Draft cards,
 read enemy intents, chain **💧 Wet + ⚡ lightning** and ignite **🛢️ Oil + 🔥 fire**,
-choose your road on a branching map of battles, elites, events, rests and shops —
-and face **🌩️ The Storm Warden** on the roof.
+choose your road up **15 floors** of battles, elites, events, rests and shops —
+beat the **⚓ Drowned Admiral** on floor 8, then face **🌩️ The Storm Warden** on the roof.
 
-- 30+ cards with upgrades, combo statuses, powers and exhaust plays
-- 9 storm-creatures, 3 elites and a two-phase boss, all with readable intents
+- **43 cards** with upgrades, combo statuses, powers and exhaust plays
+- **11 storm-creatures, 3 elites and 2 bosses**, all with readable intents
   (Attack / Guard / Buff / Summon / Charging…)
-- 10 relics, card-reward drafts, rest sites, a shop and story events
+- **12 relics, 6 potions** on a clickable belt, card-reward drafts, rest sites,
+  a shop and story events across a **15-floor** branching map
 - Seeded runs (`?seed=`), keyboard (1–5, E) and mouse, WebAudio sound, no network
 
 ## Play

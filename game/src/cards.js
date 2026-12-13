@@ -1,5 +1,6 @@
-// Card and relic definitions for Tidebound Lantern.
+// Card and relic definitions for Tidebound Lantern: 43 cards, 12 relics.
 // Combo core: WET enemies take chain lightning; OILY enemies ignite.
+// Tide, Anchor, Lantern-light and Gull cards feed those two combos.
 // Effects are data; combat.js resolves them in a fixed order.
 
 export const CARDS = {
@@ -38,6 +39,14 @@ export const CARDS = {
               fx: { dmg: 7, vuln: 1 }, text: 'Deal <b>7</b>. Apply <b>1 Vulnerable</b>.' },
   brace:    { name: 'Brace for Surf', cost: 0, type: 'skill', rarity: 'common', icon: '🧱', target: 'self',
               fx: { block: 4 }, text: 'Gain <b>4 Block</b>.' },
+  riptide:  { name: 'Riptide Current', cost: 1, type: 'attack', rarity: 'common', icon: '🌊', target: 'enemy',
+              fx: { dmg: 6, wet: 1 }, text: 'Deal <b>6</b>. Apply <b>1 Wet</b>.' },
+  flare:    { name: 'Lantern Flare', cost: 1, type: 'skill', rarity: 'common', icon: '🏮', target: 'self',
+              fx: { block: 5, draw: 1 }, text: 'Gain <b>5 Block</b>. Draw <b>1</b>.' },
+  gullfriend:{ name: 'Gull Friend', cost: 1, type: 'attack', rarity: 'common', icon: '🕊️', target: 'enemy',
+              fx: { dmg: 4, hits: 2 }, text: 'Your gull pecks for <b>4</b> ×2.' },
+  saltspray:{ name: 'Salt Spray', cost: 1, type: 'attack', rarity: 'common', icon: '🧂', target: 'all',
+              fx: { allDmg: 3, allWet: 1 }, text: 'Deal <b>3</b> to <b>ALL</b>. Apply <b>1 Wet</b> to all.' },
 
   // --- uncommons ---
   rod:      { name: 'Lightning Rod', cost: 2, type: 'attack', rarity: 'uncommon', icon: '🌩️', target: 'enemy',
@@ -60,6 +69,18 @@ export const CARDS = {
               fx: { block: 5, str: 1 }, text: 'Gain <b>5 Block</b> and <b>1 Strength</b>.' },
   surge:    { name: 'Surge', cost: 0, type: 'skill', rarity: 'uncommon', icon: '🔋', target: 'self',
               fx: { energy: 1, exhaust: true }, text: 'Gain <b>1 Energy</b>. Exhaust.' },
+  anchorchain:{ name: 'Anchor Chain', cost: 2, type: 'attack', rarity: 'uncommon', icon: '⛓️', target: 'enemy',
+              fx: { dmg: 9, vuln: 2 }, text: 'Deal <b>9</b>. Apply <b>2 Vulnerable</b>.' },
+  tidecaller:{ name: 'Tidecaller', cost: 1, type: 'power', rarity: 'uncommon', icon: '🐚', target: 'self',
+              fx: { power: 'tide' }, text: '<b>Power:</b> each turn, apply <b>1 Wet</b> to <b>ALL</b>.' },
+  emberlantern:{ name: 'Ember Lantern', cost: 1, type: 'power', rarity: 'uncommon', icon: '🪔', target: 'self',
+              fx: { power: 'ember' }, text: '<b>Power:</b> Ignite deals <b>+4</b> more.' },
+  crosswind:{ name: 'Crosswind Cut', cost: 1, type: 'attack', rarity: 'uncommon', icon: '🍃', target: 'enemy',
+              fx: { dmg: 7, weak: 1, draw: 1 }, text: 'Deal <b>7</b>, draw <b>1</b>. Apply <b>1 Weak</b>.' },
+  deepbreath:{ name: 'Deep Breath', cost: 1, type: 'skill', rarity: 'uncommon', icon: '🫧', target: 'self',
+              fx: { heal: 4, draw: 2, exhaust: true }, text: 'Heal <b>4</b>. Draw <b>2</b>. Exhaust.' },
+  oilrain:  { name: 'Oil Rain', cost: 2, type: 'skill', rarity: 'uncommon', icon: '🌧️', target: 'all',
+              fx: { allOil: 2, allWeak: 1 }, text: 'Apply <b>2 Oil</b> and <b>1 Weak</b> to <b>ALL</b>.' },
 
   // --- rares ---
   tempest:  { name: 'Tempest Heart', cost: 2, type: 'power', rarity: 'rare', icon: '💙', target: 'self',
@@ -72,6 +93,12 @@ export const CARDS = {
               fx: { dmg: 6, hits: 3, chain: 5 }, text: 'Deal <b>6</b> ×3. <b>WET?</b> Chain <b>+5</b>.' },
   lighthouse:{ name: 'Lighthouse Beam', cost: 3, type: 'attack', rarity: 'rare', icon: '🔦', target: 'enemy',
               fx: { dmg: 24, vuln: 2 }, text: 'Deal <b>24</b>. Apply <b>2 Vulnerable</b>.' },
+  maelstrom:{ name: 'Maelstrom', cost: 3, type: 'attack', rarity: 'rare', icon: '🌀', target: 'all',
+              fx: { allDmg: 10, allWet: 2 }, text: 'Deal <b>10</b> to <b>ALL</b>. Apply <b>2 Wet</b> to all.' },
+  dawnlantern:{ name: 'Dawn Lantern', cost: 2, type: 'power', rarity: 'rare', icon: '🌅', target: 'self',
+              fx: { power: 'dawn' }, text: '<b>Power:</b> heal <b>3 HP</b> each turn.' },
+  gullstorm:{ name: 'Gull Storm', cost: 2, type: 'attack', rarity: 'rare', icon: '🕊️', target: 'enemy',
+              fx: { dmg: 5, hits: 4 }, text: 'The flock strikes for <b>5</b> ×4.' },
 };
 
 export const RELICS = {
@@ -85,6 +112,8 @@ export const RELICS = {
   anchorcharm:{ name: 'Anchor Charm', icon: '⚓', text: 'Start combat with 1 Strength.' },
   wickoil:  { name: 'Wick Oil', icon: '🫙', text: 'Heal 6 now. +10 gold.' },
   wardkey:  { name: "Warden's Key", icon: '🗝️', text: 'Boss takes +25% damage.' },
+  pockets:  { name: 'Deep Pockets', icon: '🧪', text: '+1 potion slot. Gain a potion.' },
+  ironkeel: { name: 'Iron Keel', icon: '🛡️', text: 'Gain 3 Block each turn.' },
 };
 
 export function starterDeck() {

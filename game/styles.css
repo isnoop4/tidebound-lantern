@@ -224,3 +224,35 @@ html, body { height: 100%; background: #04121f; overflow: hidden;
 .title-hero .tag { font-size: 23px; font-weight: 800; color: #cfeeff; margin-top: 6px; }
 .title-hero .how { font-size: 18px; color: #a9d9f2; margin-top: 14px; line-height: 1.5; }
 .title-hero .how b { color: #ffd97a; }
+
+/* ---------- v3: potion belt, 15-floor minimap + map ---------- */
+.potions { display: flex; gap: 5px; align-items: center; }
+.potions .cap { font-size: 10px; font-weight: 900; letter-spacing: .18em; color: #9fd8ef; writing-mode: vertical-rl; }
+.potion { width: 46px; height: 44px; border-radius: 11px; cursor: pointer; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; font-size: 19px; line-height: 1; color: #ffe9a8;
+  background: linear-gradient(160deg, #3d2a6e, #1c1440); border: 2px solid rgba(190,160,255,.75);
+  box-shadow: 0 3px 10px rgba(0,0,0,.55), 0 0 12px rgba(150,110,255,.35); }
+.potion small { font-size: 8.5px; font-weight: 900; letter-spacing: .06em; text-transform: uppercase; margin-top: 2px; }
+.potion:hover { border-color: #ffd97a; transform: translateY(-2px); }
+.potion.empty { opacity: .38; cursor: default; border-style: dashed; box-shadow: none; }
+.topbar { gap: 9px; }
+.logo { font-size: 19px; }
+.stat { padding: 4px 11px; font-size: 17px; }
+.minimap { padding: 4px 12px; }
+.mm-node { width: 27px; height: 27px; font-size: 13px; }
+.mm-node.boss { width: 34px; height: 34px; font-size: 17px; }
+.mm-link { width: 13px; }
+.mapboard { margin: 2px 150px 2px; }
+.room { width: 47px; height: 47px; margin: -24px 0 0 -24px; font-size: 19px; border-width: 3px; }
+.room small { font-size: 9px; }
+.room.boss, .room.boss1 { width: 66px; height: 66px; margin: -33px 0 0 -33px; font-size: 30px;
+  background: radial-gradient(circle at 35% 30%, #7a1d3d, #3d0a1e 75%); border-color: #ff5d7e; }
+.room.boss small, .room.boss1 small { color: #ffd3dd; font-size: 10.5px; }
+.mapboard { margin: 0 120px 0; }
+.room { width: 40px; height: 40px; margin: -20px 0 0 -20px; font-size: 16px; }
+.room small { font-size: 8px; }
+.room.boss, .room.boss1 { width: 58px; height: 58px; margin: -29px 0 0 -29px; font-size: 26px; }
+.bigtitle { font-size: 36px; }
+.room { width: 35px; height: 35px; margin: -18px 0 0 -18px; font-size: 14px; }
+.room small { font-size: 7.5px; }
+.room.boss, .room.boss1 { width: 54px; height: 54px; margin: -27px 0 0 -27px; font-size: 24px; }

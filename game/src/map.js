@@ -1,5 +1,6 @@
-// The branching climb: 8 rows of rooms up the flooded tower,
-// every road ending at the Storm Warden on the roof.
+// The branching climb: 15 floors up the flooded tower in two acts.
+// The Drowned Admiral holds floor 8; every road then ends at the
+// Storm Warden on the roof, floor 15.
 
 export const ROOM_META = {
   battle: { icon: '⚔️', label: 'Battle' },
@@ -7,7 +8,8 @@ export const ROOM_META = {
   event:  { icon: '❓', label: 'Event' },
   rest:   { icon: '🔥', label: 'Rest' },
   shop:   { icon: '🛒', label: 'Shop' },
-  boss:   { icon: '🌩️', label: 'BOSS' },
+  boss1:  { icon: '⚓', label: 'BOSS I' },
+  boss:   { icon: '🌩️', label: 'FINAL BOSS' },
   start:  { icon: '🏮', label: 'Start' },
 };
 
@@ -18,6 +20,13 @@ const ROW_KINDS = [
   ['event', 'battle', 'rest'],
   ['elite', 'battle', 'event'],
   ['battle', 'shop', 'battle'],
+  ['rest', 'battle', 'shop'],
+  ['boss1'],
+  ['battle', 'event', 'battle'],
+  ['elite', 'shop', 'battle'],
+  ['battle', 'rest', 'event'],
+  ['elite', 'battle', 'shop'],
+  ['battle', 'event', 'elite'],
   ['rest'],
   ['boss'],
 ];
@@ -31,10 +40,10 @@ export function generateMap(rng) {
       [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
     }
     shuffled.forEach((kind, col) => {
-      const spread = shuffled.length === 1 ? 0.5 : 0.22 + (col / (shuffled.length - 1)) * 0.56;
+      const spread = shuffled.length === 1 ? 0.5 : 0.15 + (col / (shuffled.length - 1)) * 0.70;
       nodes.push({
         id: `r${row}c${col}`, row, col, kind,
-        x: spread + (rng() - 0.5) * 0.05,
+        x: spread + (rng() - 0.5) * 0.025,
         y: 1 - row / (ROW_KINDS.length - 1),
         next: [],
       });

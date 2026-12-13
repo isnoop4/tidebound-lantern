@@ -9,6 +9,7 @@ function richDeck(G) {
   G.deck = [
     'strike', 'strike', 'guard', 'guard', 'soak', 'ember', 'splash', 'chainspark',
     'emberburst', 'oilslick', 'breakwater', 'rod', 'squall', 'riposte', 'anchor', 'quickwick',
+    'riptide', 'gullfriend', 'tidecaller', 'oilrain', 'maelstrom', 'gullstorm',
   ].map((id, i) => ({ id, up: i === 7 || i === 10 }));
 }
 
@@ -23,9 +24,10 @@ function climbTo(G, row) {
 
 function coverScene(G, helpers) {
   richDeck(G);
-  climbTo(G, 3);
+  climbTo(G, 9);
   G.hp = 58; G.maxHp = 80; G.gold = 87;
-  ['compass', 'stormglass', 'oilskin', 'feather'].forEach(helpers.gainRelic);
+  ['compass', 'stormglass', 'oilskin', 'feather', 'pockets'].forEach(helpers.gainRelic);
+  G.potions = ['storm', 'ember', 'mending', 'swift'];
   G.roomKind = 'battle';
   const hound = makeEnemy(ENEMIES.hound, 'e0', 0.1);
   hound.hp = 19; hound.wet = 2; hound.intentIdx = 1; // Attack 10
@@ -37,11 +39,11 @@ function coverScene(G, helpers) {
   const c = G.combat;
   c.hand = [
     { id: 'splash', up: false }, { id: 'chainspark', up: true },
-    { id: 'emberburst', up: false }, { id: 'breakwater', up: true },
-    { id: 'perfectstorm', up: false },
+    { id: 'emberburst', up: false }, { id: 'tidecaller', up: false },
+    { id: 'gullstorm', up: false },
   ];
-  c.energy = 2; c.block = 8; c.str = 1; c.turn = 3; c.selected = 1;
-  c.drawPile = c.drawPile.slice(0, 9);
+  c.energy = 2; c.block = 8; c.str = 1; c.turn = 3; c.selected = 1; c.powers.tide = true;
+  c.drawPile = c.drawPile.slice(0, 13);
   c.discard = [{ id: 'strike', up: false }, { id: 'guard', up: false }, { id: 'soak', up: false }];
   G.banner = '⚡ WET + LIGHTNING — CHAIN 14 TO ALL!';
   G.floaters = [
@@ -53,43 +55,46 @@ function coverScene(G, helpers) {
 
 function mapScene(G, helpers) {
   richDeck(G);
-  climbTo(G, 4);
-  G.hp = 47; G.gold = 112;
-  ['compass', 'oilskin', 'tidepearl'].forEach(helpers.gainRelic);
-  G.log = 'Floor 5 of 8 — an Elite guards a relic on the left road; the shop is safer.';
+  climbTo(G, 8);
+  G.hp = 52; G.gold = 138;
+  G.potions = ['storm', 'iron', 'tide'];
+  ['compass', 'oilskin', 'tidepearl', 'stormglass'].forEach(helpers.gainRelic);
+  G.log = 'Floor 9 of 15 — Admiral beaten! An Elite guards a relic & potion; the shop is safer.';
   G.screen = 'map';
 }
 
 function rewardScene(G, helpers) {
   richDeck(G);
-  climbTo(G, 5);
+  climbTo(G, 9);
   G.hp = 41; G.gold = 149; G.lastGold = 38;
   ['compass', 'oilskin'].forEach(helpers.gainRelic);
   helpers.gainRelic('stormglass');
-  G.reward = { choices: ['rod', 'tempest', 'emberburst'], relic: 'stormglass' };
+  G.potions = ['ember', 'swift'];
+  G.reward = { choices: ['maelstrom', 'tempest', 'gullstorm'], relic: 'stormglass', potion: 'storm' };
   G.screen = 'reward';
 }
 
 function bossScene(G, helpers) {
   richDeck(G);
-  climbTo(G, 7);
+  climbTo(G, 14);
   G.hp = 31; G.maxHp = 80; G.gold = 64;
-  ['compass', 'stormglass', 'oilskin', 'anchorcharm', 'wardkey'].forEach(helpers.gainRelic);
+  ['compass', 'stormglass', 'oilskin', 'anchorcharm', 'wardkey', 'pockets'].forEach(helpers.gainRelic);
+  G.potions = ['storm', 'ember', 'mending', 'iron'];
   G.roomKind = 'boss';
   const boss = makeEnemy(BOSS, 'boss', 0);
-  boss.hp = 96; boss.wet = 1; boss.oil = 2; boss.str = 3; boss.phase2 = true;
+  boss.hp = 104; boss.wet = 1; boss.oil = 2; boss.str = 3; boss.phase2 = true;
   boss.intentIdx = 3; // Storm Surge 22
   const wisp = makeEnemy(ENEMIES.wisp, 'wisp1', 0);
   wisp.hp = 11; wisp.wet = 2;
   startCombat(G, [boss, wisp]);
   const c = G.combat;
   c.hand = [
-    { id: 'chainspark', up: true }, { id: 'lighthouse', up: false },
+    { id: 'chainspark', up: true }, { id: 'maelstrom', up: false },
     { id: 'breakwater', up: true }, { id: 'splash', up: false },
-    { id: 'emberburst', up: true },
+    { id: 'gullstorm', up: true },
   ];
   c.energy = 3; c.block = 12; c.str = 2; c.turn = 6;
-  c.drawPile = c.drawPile.slice(0, 7);
+  c.drawPile = c.drawPile.slice(0, 11);
   c.discard = c.discard.concat([{ id: 'strike', up: false }, { id: 'guard', up: false },
     { id: 'soak', up: false }, { id: 'ember', up: false }, { id: 'gale', up: false }]);
   G.banner = ''; // the boss intent pill itself reads Storm Surge 21

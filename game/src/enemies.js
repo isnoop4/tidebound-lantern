@@ -1,6 +1,12 @@
-// Storm-creatures of the drowned coast. Each has an intent pattern the
-// player can read and plan around: guard turns waste attacks, charge
-// turns telegraph the big hit, summoners must die first.
+// Storm-creatures of the drowned coast: 11 enemies, 3 elites, 2 bosses.
+// Each has an intent pattern the player can read and plan around: guard
+// turns waste attacks, charge turns telegraph the big hit, summoners
+// must die first.
+
+import { ADMIRAL, WARDEN, bossForKind } from './bosses.js';
+
+export const BOSS = WARDEN;
+export { ADMIRAL };
 
 export const ENEMIES = {
   hound:    { name: 'Brine Hound', hp: 28, shape: 'hound', hue: '#3e7ea6', gold: 12,
@@ -21,6 +27,10 @@ export const ENEMIES = {
               pattern: [{ k: 'buff', v: 3 }, { k: 'attack', v: 11 }, { k: 'attack', v: 8 }] },
   wisp:     { name: 'Drowned Wisp', hp: 16, shape: 'wisp', hue: '#6fd8e8', gold: 4,
               pattern: [{ k: 'attack', v: 5 }, { k: 'attack', v: 5 }] },
+  serpent:  { name: 'Storm Serpent', hp: 36, shape: 'serpent', hue: '#7a4ae8', gold: 19,
+              pattern: [{ k: 'attack', v: 7, hits: 2 }, { k: 'charge' }, { k: 'attack', v: 16, big: true }] },
+  mimic:    { name: 'Lantern Mimic', hp: 33, shape: 'mimic', hue: '#c98a2a', gold: 24,
+              pattern: [{ k: 'guard', v: 8 }, { k: 'attack', v: 12 }, { k: 'debuff', v: 1 }] },
 };
 
 export const ELITES = {
@@ -32,14 +42,6 @@ export const ELITES = {
               pattern: [{ k: 'summon' }, { k: 'attack', v: 6, hits: 2 }, { k: 'guard', v: 16 }, { k: 'attack', v: 13 }] },
 };
 
-export const BOSS = {
-  name: 'THE STORM WARDEN', hp: 155, shape: 'warden', hue: '#2a4a7a', gold: 0, boss: true,
-  pattern: [
-    { k: 'attack', v: 10 }, { k: 'summon' }, { k: 'charge' },
-    { k: 'attack', v: 18, big: true, label: 'Storm Surge' },
-    { k: 'guard', v: 18 }, { k: 'buff', v: 3 }, { k: 'attack', v: 8, hits: 2 },
-  ],
-};
 
 export function makeEnemy(def, id, floorScale = 0) {
   const hp = Math.round(def.hp * (1 + floorScale));
@@ -71,18 +73,18 @@ export function intentLabel(enemy) {
 }
 
 export function encounterFor(rng, row, kind) {
-  const scale = row * 0.025;
+  const scale = row * 0.014;
   const pick = (arr) => arr[Math.floor(rng() * arr.length)];
-  if (kind === 'boss') return [makeEnemy(BOSS, 'boss', 0)];
+  if (kind === 'boss' || kind === 'boss1') return [makeEnemy(bossForKind(kind), kind, 0)];
   if (kind === 'elite') {
     const def = pick(Object.values(ELITES));
     return [makeEnemy(def, 'elite', scale * 0.6)];
   }
   const early = ['hound', 'gull', 'crab', 'wisp'];
-  const mid = ['hound', 'gull', 'crab', 'bell', 'eel', 'archer'];
-  const late = ['bell', 'eel', 'golem', 'archer', 'brute', 'crab'];
-  const pool = row <= 1 ? early : row <= 4 ? mid : late;
-  const count = row <= 2 ? 2 : (rng() < 0.3 ? 3 : 2);
+  const mid = ['hound', 'gull', 'crab', 'bell', 'eel', 'archer', 'mimic'];
+  const late = ['bell', 'eel', 'golem', 'archer', 'brute', 'crab', 'serpent', 'mimic'];
+  const pool = row <= 2 ? early : row <= 8 ? mid : late;
+  const count = row <= 3 ? 2 : (rng() < 0.32 ? 3 : 2);
   const foes = [];
   for (let i = 0; i < count; i++) {
     foes.push(makeEnemy(ENEMIES[pick(pool)], 'e' + i, scale));
