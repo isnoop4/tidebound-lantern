@@ -8,51 +8,71 @@ import { isMuted } from './audio.js';
 
 export function heroSvg(size = 215) {
   return `<svg width="${size}" height="${size}" viewBox="0 0 200 200">
-    <ellipse cx="100" cy="186" rx="58" ry="10" fill="rgba(0,0,0,.45)"/>
-    <path d="M100 22 L138 74 L150 184 L50 184 L62 74 Z" fill="#14506e" stroke="#0a2c40" stroke-width="4"/>
-    <path d="M100 22 L138 74 L128 184 L72 184 L62 74 Z" fill="#1b6a8f"/>
-    <circle cx="100" cy="66" r="27" fill="#f2c894" stroke="#0a2c40" stroke-width="4"/>
-    <path d="M70 62 Q100 18 130 62 L122 46 Q100 30 78 46 Z" fill="#0d3a52"/>
-    <circle cx="90" cy="66" r="3.6" fill="#14202a"/><circle cx="110" cy="66" r="3.6" fill="#14202a"/>
-    <path d="M90 80 Q100 87 110 80" stroke="#8a5a3a" stroke-width="3" fill="none" stroke-linecap="round"/>
-    <path d="M132 96 L162 118" stroke="#f2c894" stroke-width="13" stroke-linecap="round"/>
-    <circle cx="168" cy="132" r="30" fill="rgba(255,196,86,.30)"/>
-    <rect x="152" y="112" width="32" height="42" rx="7" fill="#2c1a00" stroke="#ffc63e" stroke-width="4"/>
-    <circle cx="168" cy="133" r="11" fill="#ffd97a"/>
-    <path d="M152 112 Q168 96 184 112" stroke="#ffc63e" stroke-width="4" fill="none"/>
-    <path d="M64 104 L44 140" stroke="#f2c894" stroke-width="13" stroke-linecap="round"/>
-    <rect x="78" y="150" width="44" height="9" rx="4" fill="#ffc63e"/>
+    <ellipse cx="100" cy="188" rx="60" ry="10" fill="rgba(0,0,0,.5)"/>
+    <circle cx="166" cy="130" r="46" fill="rgba(255,196,86,.20)"/>
+    <path d="M100 16 L142 72 L154 186 L46 186 L58 72 Z" fill="#0f4462" stroke="#07263a" stroke-width="4"/>
+    <path d="M100 16 L142 72 L130 186 L70 186 L58 72 Z" fill="#1d739c"/>
+    <path d="M70 186 L82 96 L92 186 Z M118 186 L126 104 L136 186 Z" fill="rgba(255,255,255,.10)"/>
+    <path d="M58 72 Q100 96 142 72 L136 96 Q100 116 64 96 Z" fill="#e8a13a"/>
+    <circle cx="100" cy="64" r="28" fill="#f2c894" stroke="#07263a" stroke-width="4"/>
+    <path d="M68 60 Q100 10 132 60 L124 40 Q100 22 76 40 Z" fill="#0d3a52"/>
+    <path d="M68 60 Q100 30 132 60" stroke="#ffc63e" stroke-width="4" fill="none"/>
+    <circle cx="90" cy="64" r="3.8" fill="#14202a"/><circle cx="110" cy="64" r="3.8" fill="#14202a"/>
+    <path d="M84 54 Q90 50 96 54 M104 54 Q110 50 116 54" stroke="#5c3a1e" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M90 79 Q100 87 110 79" stroke="#8a5a3a" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <circle cx="79" cy="74" r="5" fill="rgba(255,140,120,.45)"/><circle cx="121" cy="74" r="5" fill="rgba(255,140,120,.45)"/>
+    <path d="M130 98 L160 118" stroke="#f2c894" stroke-width="13" stroke-linecap="round"/>
+    <path d="M130 98 L146 108" stroke="#0f4462" stroke-width="17" stroke-linecap="round"/>
+    <rect x="150" y="108" width="34" height="46" rx="8" fill="#2c1a00" stroke="#ffc63e" stroke-width="4"/>
+    <path d="M158 112 L158 150 M176 112 L176 150" stroke="rgba(255,198,62,.55)" stroke-width="3"/>
+    <circle cx="167" cy="131" r="12" fill="#ffd97a"/>
+    <circle cx="167" cy="131" r="6" fill="#fff3c4"/>
+    <path d="M150 108 Q167 90 184 108" stroke="#ffc63e" stroke-width="4" fill="none"/>
+    <path d="M62 104 L40 144" stroke="#f2c894" stroke-width="13" stroke-linecap="round"/>
+    <path d="M62 104 L50 126" stroke="#0f4462" stroke-width="17" stroke-linecap="round"/>
+    <rect x="74" y="148" width="52" height="10" rx="5" fill="#ffc63e"/>
+    <rect x="94" y="146" width="13" height="14" rx="3" fill="#7a4b00"/>
+    <path d="M66 186 L78 186 L76 196 L60 196 Z M124 186 L136 186 L142 196 L126 196 Z" fill="#241600"/>
   </svg>`;
 }
 
 const SHAPE_EXTRA = {
-  hound: '<path d="M38 58 L22 26 L58 44 Z" fill="HUE"/><path d="M162 58 L178 26 L142 44 Z" fill="HUE"/><path d="M78 128 L100 146 L122 128 L114 142 L100 134 L86 142 Z" fill="#fff"/>',
+  hound: '<path d="M38 58 L18 20 L62 42 Z" fill="HUE" stroke="rgba(0,0,0,.4)" stroke-width="3"/><path d="M162 58 L182 20 L138 42 Z" fill="HUE" stroke="rgba(0,0,0,.4)" stroke-width="3"/><path d="M42 52 L30 32 L54 44 Z M158 52 L170 32 L146 44 Z" fill="#ffb3c2"/><ellipse cx="100" cy="118" rx="30" ry="22" fill="rgba(255,255,255,.28)"/><path d="M78 126 L100 148 L122 126 L114 144 L100 134 L86 144 Z" fill="#fff"/><path d="M52 168 L44 190 M76 176 L72 194 M124 176 L128 194 M148 168 L156 190" stroke="HUE" stroke-width="11" stroke-linecap="round"/>',
   gull: '<path d="M30 96 Q-6 60 14 34 Q44 66 58 88 Z" fill="HUE"/><path d="M170 96 Q206 60 186 34 Q156 66 142 88 Z" fill="HUE"/><path d="M92 104 L108 104 L100 126 Z" fill="#f5a623"/>',
-  crab: '<circle cx="26" cy="70" r="24" fill="HUE"/><circle cx="174" cy="70" r="24" fill="HUE"/><path d="M26 52 L10 30 M174 52 L190 30" stroke="HUE" stroke-width="10" stroke-linecap="round"/>',
+  crab: '<path d="M30 84 Q-6 62 8 28 Q34 44 44 66 Q58 40 66 70 Q48 96 30 84Z" fill="HUE" stroke="rgba(0,0,0,.4)" stroke-width="3"/><path d="M170 84 Q206 62 192 28 Q166 44 156 66 Q142 40 134 70 Q152 96 170 84Z" fill="HUE" stroke="rgba(0,0,0,.4)" stroke-width="3"/><path d="M46 158 L14 182 M58 170 L30 194 M154 158 L186 182 M142 170 L170 194" stroke="HUE" stroke-width="9" stroke-linecap="round"/><path d="M84 52 L78 30 M116 52 L122 30" stroke="HUE" stroke-width="7" stroke-linecap="round"/>',
   bell: '<path d="M62 30 Q100 6 138 30 L146 92 L54 92 Z" fill="#c9a83a" stroke="#6e5a14" stroke-width="4"/><circle cx="100" cy="104" r="13" fill="#8a6a14"/>',
-  eel: '<path d="M100 14 Q150 60 118 104 Q92 140 132 178" stroke="HUE" stroke-width="34" fill="none" stroke-linecap="round"/><path d="M70 40 L44 18 M128 44 L156 22" stroke="#ffd97a" stroke-width="5" stroke-linecap="round"/>',
+  eel: '<path d="M100 14 Q150 60 118 104 Q92 140 132 178" stroke="HUE" stroke-width="38" fill="none" stroke-linecap="round"/><path d="M100 14 Q150 60 118 104 Q92 140 132 178" stroke="rgba(255,255,255,.22)" stroke-width="13" fill="none" stroke-linecap="round" stroke-dasharray="4 22"/><path d="M124 52 L162 34 L140 72 Z M96 128 L58 138 L92 156 Z" fill="#2e7a62"/><path d="M68 38 L40 14 M130 42 L160 18" stroke="#ffd97a" stroke-width="6" stroke-linecap="round"/><circle cx="40" cy="14" r="6" fill="#ffe08a"/><circle cx="160" cy="18" r="6" fill="#ffe08a"/><path d="M84 122 L92 138 L100 124 L108 138 L116 122" fill="#fff"/>',
   golem: '<rect x="42" y="44" width="116" height="118" rx="18" fill="HUE"/><rect x="14" y="80" width="34" height="76" rx="14" fill="HUE"/><rect x="152" y="80" width="34" height="76" rx="14" fill="HUE"/>',
   archer: '<path d="M146 34 Q196 100 146 168" stroke="#c9a83a" stroke-width="8" fill="none"/><path d="M146 34 L146 168" stroke="#e8f6ff" stroke-width="3"/><path d="M96 100 L168 100" stroke="#e8f6ff" stroke-width="5"/><path d="M168 100 L150 90 L150 110 Z" fill="#ff5d7e"/>',
   brute: '<path d="M40 170 Q20 90 52 40 M160 170 Q182 90 148 40" stroke="#2e6b3e" stroke-width="15" fill="none" stroke-linecap="round"/><circle cx="46" cy="52" r="13" fill="#57d9a3"/><circle cx="154" cy="52" r="13" fill="#57d9a3"/>',
-  wisp: '<path d="M100 16 Q142 70 128 122 Q114 166 100 146 Q86 166 72 122 Q58 70 100 16Z" fill="HUE" opacity=".85"/>',
+  wisp: '<circle cx="100" cy="92" r="62" fill="rgba(111,216,232,.20)"/><path d="M100 8 Q148 68 130 126 Q116 174 100 148 Q84 174 70 126 Q52 68 100 8Z" fill="HUE" opacity=".9"/><path d="M100 34 Q126 76 116 118 Q106 146 100 130 Q94 146 84 118 Q74 76 100 34Z" fill="rgba(255,255,255,.35)"/>',
   captain: '<path d="M52 44 Q100 8 148 44 L140 60 Q100 38 60 60 Z" fill="#1c1408"/><circle cx="100" cy="26" r="12" fill="#ffd97a"/><path d="M150 110 L188 76" stroke="#dfe9f2" stroke-width="9" stroke-linecap="round"/>',
   herald: '<path d="M100 6 L116 48 L84 48 Z" fill="#ffd97a"/><path d="M34 110 Q6 70 30 40 Q56 74 62 100 Z" fill="HUE"/><path d="M166 110 Q194 70 170 40 Q144 74 138 100 Z" fill="HUE"/>',
   choir: '<circle cx="52" cy="66" r="24" fill="HUE"/><circle cx="148" cy="66" r="24" fill="HUE"/><circle cx="52" cy="66" r="5" fill="#0a141c"/><circle cx="148" cy="66" r="5" fill="#0a141c"/>',
-  warden: '<path d="M38 52 L14 8 L66 34 Z" fill="#ffd97a"/><path d="M162 52 L186 8 L134 34 Z" fill="#ffd97a"/><path d="M100 2 L118 40 L82 40 Z" fill="#ff5d7e"/><path d="M24 150 Q-4 96 26 62 M176 150 Q204 96 174 62" stroke="HUE" stroke-width="17" fill="none" stroke-linecap="round"/>',
+  warden: '<path d="M34 178 Q6 96 44 44 L66 66 Q44 118 58 178 Z M166 178 Q194 96 156 44 L134 66 Q156 118 142 178 Z" fill="#16283f"/><path d="M36 54 L8 2 L68 32 Z" fill="#ffd97a" stroke="#8a5a00" stroke-width="3"/><path d="M164 54 L192 2 L132 32 Z" fill="#ffd97a" stroke="#8a5a00" stroke-width="3"/><path d="M100 0 L120 42 L80 42 Z" fill="#ff5d7e" stroke="#8f0f2e" stroke-width="3"/><circle cx="100" cy="34" r="9" fill="#ffe08a"/><path d="M22 152 Q-6 96 28 58 M178 152 Q206 96 172 58" stroke="HUE" stroke-width="18" fill="none" stroke-linecap="round"/><circle cx="24" cy="56" r="13" fill="#8fe3ff"/><circle cx="176" cy="56" r="13" fill="#8fe3ff"/><path d="M24 44 L14 28 M24 44 L34 28 M176 44 L166 28 M176 44 L186 28" stroke="#ffe08a" stroke-width="4" stroke-linecap="round"/><path d="M70 140 Q100 168 130 140 L122 178 Q100 192 78 178 Z" fill="rgba(220,240,255,.75)"/>',
 };
 
 export function enemySvg(enemy, size = 205) {
   const extra = (SHAPE_EXTRA[enemy.shape] || '').replaceAll('HUE', enemy.hue);
+  const gid = `g-${enemy.shape}`;
   const body = enemy.shape === 'eel' || enemy.shape === 'wisp' ? '' :
-    `<ellipse cx="100" cy="112" rx="64" ry="66" fill="${enemy.hue}" stroke="rgba(0,0,0,.45)" stroke-width="4"/>
-     <ellipse cx="100" cy="132" rx="40" ry="42" fill="rgba(255,255,255,.16)"/>`;
+    `<ellipse cx="100" cy="112" rx="65" ry="67" fill="url(#${gid})" stroke="rgba(0,0,0,.5)" stroke-width="4"/>
+     <path d="M48 84 Q74 66 100 84 Q126 66 152 84 M44 116 Q72 98 100 116 Q128 98 156 116 M56 146 Q80 132 100 146 Q120 132 144 146"
+       stroke="rgba(0,0,0,.18)" stroke-width="5" fill="none" stroke-linecap="round"/>
+     <ellipse cx="100" cy="134" rx="39" ry="41" fill="rgba(255,255,255,.17)"/>
+     <ellipse cx="76" cy="66" rx="24" ry="13" fill="rgba(255,255,255,.28)" transform="rotate(-24 76 66)"/>`;
   return `<svg width="${size}" height="${size}" viewBox="0 0 200 200">
-    <ellipse cx="100" cy="188" rx="62" ry="10" fill="rgba(0,0,0,.5)"/>
+    <defs><radialGradient id="${gid}" cx="38%" cy="30%" r="85%">
+      <stop offset="0%" stop-color="${enemy.hue}"/>
+      <stop offset="100%" stop-color="${enemy.hue}" stop-opacity=".42"/>
+    </radialGradient></defs>
+    <ellipse cx="100" cy="188" rx="63" ry="10" fill="rgba(0,0,0,.55)"/>
     ${body}${extra}
-    <circle cx="80" cy="88" r="10" fill="#fff"/><circle cx="120" cy="88" r="10" fill="#fff"/>
-    <circle cx="80" cy="90" r="5" fill="#c2183f"/><circle cx="120" cy="90" r="5" fill="#c2183f"/>
-    <path d="M66 70 L92 78 M134 70 L108 78" stroke="#10181f" stroke-width="6" stroke-linecap="round"/>
-    <path d="M82 122 Q100 110 118 122" stroke="#10181f" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <circle cx="79" cy="87" r="11" fill="#fff"/><circle cx="121" cy="87" r="11" fill="#fff"/>
+    <circle cx="79" cy="89" r="5.5" fill="#c2183f"/><circle cx="121" cy="89" r="5.5" fill="#c2183f"/>
+    <circle cx="81" cy="86" r="1.8" fill="#fff"/><circle cx="123" cy="86" r="1.8" fill="#fff"/>
+    <path d="M63 68 L93 78 M137 68 L107 78" stroke="#0b1218" stroke-width="7" stroke-linecap="round"/>
+    <path d="M80 124 Q100 111 120 124" stroke="#0b1218" stroke-width="5" fill="none" stroke-linecap="round"/>
   </svg>`;
 }
 
@@ -124,7 +144,7 @@ export function combatHtml(G) {
     return `<div class="enemy ${e.boss ? 'boss' : ''} ${e.hp <= 0 ? 'dead' : ''} ${targeting && e.hp > 0 ? 'targetable' : ''} ${G.shakeUid === e.uid ? 'shake' : ''}"
         data-action="enemy" data-uid="${e.uid}">
       ${e.hp > 0 ? `<div class="intent ${intent.cls}">${intent.icon} ${intent.text}</div>` : '<div class="intent guard">💀 Slain</div>'}
-      <div class="figure">${enemySvg(e, e.boss ? 200 : 146)}</div>
+      <div class="figure">${enemySvg(e, e.boss ? 190 : 150)}</div>
       <div class="nameplate">${e.elite ? '👑 ' : ''}${e.name}</div>
       <div class="hpbar"><i style="width:${pct}%"></i><b>❤️ ${e.hp}/${e.maxHp}</b></div>
       <div class="badges">${statusBadges(e)}</div>
@@ -150,7 +170,7 @@ export function combatHtml(G) {
     ${topbarHtml(G)}${minimapHtml(G)}
     <div class="field">
       <div class="hero">
-        <div class="figure">${heroSvg(158)}</div>
+        <div class="figure">${heroSvg(160)}</div>
         <div class="nameplate">🏮 Lantern Keeper</div>
         <div class="hpbar"><i style="width:${Math.round((G.hp / G.maxHp) * 100)}%"></i><b>❤️ ${G.hp}/${G.maxHp}</b></div>
         <div class="badges">${heroBadges}</div>
@@ -161,7 +181,7 @@ export function combatHtml(G) {
     <div class="handzone">
       <div class="pile"><div class="stack">${c.drawPile.length}</div><div class="cap">DRAW PILE</div></div>
       <div class="energy"><div class="orbs">${orbs}</div><div class="count">⚡ ${c.energy}/${c.maxEnergy}</div><div class="cap">ENERGY</div></div>
-      <div class="hand">${hand || '<div class="turnhint">No cards — end your turn.</div>'}</div>
+      <div class="hand ${c.hand.length > 5 ? 'many' : ''}">${hand || '<div class="turnhint">No cards — end your turn.</div>'}</div>
       <div class="pile discard"><div class="stack">${c.discard.length}</div><div class="cap">DISCARD</div></div>
       <button class="endturn" data-action="endturn">END TURN<small>key: E</small></button>
     </div>

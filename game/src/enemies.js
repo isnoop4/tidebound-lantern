@@ -13,11 +13,11 @@ export const ENEMIES = {
               pattern: [{ k: 'summon' }, { k: 'attack', v: 5 }, { k: 'buff', v: 2 }, { k: 'attack', v: 7 }] },
   eel:      { name: 'Eel Wraith', hp: 27, shape: 'eel', hue: '#4aa68a', gold: 13,
               pattern: [{ k: 'attack', v: 5 }, { k: 'attack', v: 5 }, { k: 'charge' }, { k: 'attack', v: 15, big: true }] },
-  golem:    { name: 'Tar Golem', hp: 48, shape: 'golem', hue: '#4a4238', gold: 18,
+  golem:    { name: 'Tar Golem', hp: 44, shape: 'golem', hue: '#4a4238', gold: 18,
               pattern: [{ k: 'attack', v: 9 }, { k: 'guard', v: 12 }, { k: 'attack', v: 11 }] },
   archer:   { name: 'Mist Archer', hp: 25, shape: 'archer', hue: '#7a8ab8', gold: 13,
               pattern: [{ k: 'debuff', v: 1 }, { k: 'attack', v: 10 }, { k: 'attack', v: 6 }] },
-  brute:    { name: 'Kelp Brute', hp: 44, shape: 'brute', hue: '#3a7a4a', gold: 17,
+  brute:    { name: 'Kelp Brute', hp: 41, shape: 'brute', hue: '#3a7a4a', gold: 17,
               pattern: [{ k: 'buff', v: 3 }, { k: 'attack', v: 11 }, { k: 'attack', v: 8 }] },
   wisp:     { name: 'Drowned Wisp', hp: 16, shape: 'wisp', hue: '#6fd8e8', gold: 4,
               pattern: [{ k: 'attack', v: 5 }, { k: 'attack', v: 5 }] },
@@ -71,7 +71,7 @@ export function intentLabel(enemy) {
 }
 
 export function encounterFor(rng, row, kind) {
-  const scale = row * 0.03;
+  const scale = row * 0.025;
   const pick = (arr) => arr[Math.floor(rng() * arr.length)];
   if (kind === 'boss') return [makeEnemy(BOSS, 'boss', 0)];
   if (kind === 'elite') {

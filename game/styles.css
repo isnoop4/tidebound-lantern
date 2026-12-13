@@ -12,13 +12,14 @@ html, body { height: 100%; background: #04121f; overflow: hidden;
     radial-gradient(420px 200px at 18% 8%, rgba(255,196,86,.20), transparent 70%),
     radial-gradient(700px 320px at 85% 0%, rgba(64,180,220,.16), transparent 70%),
     repeating-linear-gradient(115deg, transparent 0 46px, rgba(160,220,255,.045) 46px 48px); }
+.backdrop { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .sea { position: absolute; left: 0; right: 0; bottom: 0; height: 190px; pointer-events: none;
   background: linear-gradient(180deg, rgba(20,110,150,.0), rgba(10,70,110,.55) 45%, rgba(4,34,58,.9));
   border-top: 2px solid rgba(140,220,255,.25); }
 .sea::after { content: ""; position: absolute; inset: 0;
   background: repeating-radial-gradient(ellipse 90px 14px at 12% 30%, rgba(180,235,255,.16) 0 3px, transparent 4px 90px),
               repeating-radial-gradient(ellipse 120px 16px at 70% 62%, rgba(180,235,255,.12) 0 3px, transparent 4px 120px); }
-.screen { position: absolute; inset: 0; padding: 14px 20px; display: flex; flex-direction: column; }
+.screen { position: absolute; inset: 0; padding: 12px 18px; display: flex; flex-direction: column; }
 
 /* ---------- top bar / run header ---------- */
 .topbar { display: flex; align-items: center; gap: 14px; z-index: 5; }
@@ -42,11 +43,11 @@ html, body { height: 100%; background: #04121f; overflow: hidden;
 .minimap { display: flex; align-items: center; gap: 0; margin: 8px auto 0; z-index: 5;
   background: rgba(3,20,34,.72); border: 2px solid rgba(140,220,255,.30); border-radius: 999px; padding: 5px 16px; }
 .minimap .cap { font-size: 12px; font-weight: 900; letter-spacing: .18em; color: #9fd8ef; margin-right: 10px; }
-.mm-node { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-size: 15px;
+.mm-node { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; font-size: 15px;
   background: #123a56; border: 2px solid #4d84a8; color: #dff4ff; position: relative; z-index: 1; }
 .mm-node.done { background: #1d6b4f; border-color: #57d9a3; }
 .mm-node.here { background: #b97a12; border-color: #ffd97a; box-shadow: 0 0 14px rgba(255,196,86,.8); transform: scale(1.18); }
-.mm-node.boss { background: #5e1230; border-color: #ff5d7e; width: 36px; height: 36px; font-size: 19px; }
+.mm-node.boss { background: #5e1230; border-color: #ff5d7e; width: 38px; height: 38px; font-size: 20px; }
 .mm-link { width: 26px; height: 4px; background: #4d84a8; border-radius: 2px; }
 .mm-link.done { background: #57d9a3; }
 
@@ -56,7 +57,7 @@ html, body { height: 100%; background: #04121f; overflow: hidden;
 .hero .figure { filter: drop-shadow(0 10px 14px rgba(0,0,0,.6)); animation: bob 2.6s ease-in-out infinite; }
 @keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
 .nameplate { display: inline-block; margin-top: 2px; background: rgba(3,20,34,.85); border: 2px solid rgba(255,205,90,.55);
-  border-radius: 10px; padding: 4px 14px; font-weight: 900; font-size: 17px; }
+  border-radius: 10px; padding: 4px 15px; font-weight: 900; font-size: 18px; }
 .hpbar { height: 22px; border-radius: 999px; background: #2a0f16; border: 2px solid rgba(255,255,255,.35);
   overflow: hidden; position: relative; margin-top: 6px; }
 .hpbar > i { display: block; height: 100%; background: linear-gradient(90deg, #e33e5a, #ff7a5c); transition: width .45s; }
@@ -85,7 +86,7 @@ html, body { height: 100%; background: #04121f; overflow: hidden;
 .enemy.shake .figure { animation: shake .45s; }
 @keyframes shake { 0%,100% { transform: translateX(0); } 20% { transform: translateX(-13px) rotate(-3deg); }
   45% { transform: translateX(11px) rotate(3deg); } 70% { transform: translateX(-7px); } }
-.intent { display: inline-flex; align-items: center; gap: 7px; font-size: 21px; font-weight: 900;
+.intent { display: inline-flex; align-items: center; gap: 7px; font-size: 22px; font-weight: 900;
   border-radius: 999px; padding: 6px 18px; border: 3px solid; margin-bottom: 8px;
   box-shadow: 0 6px 16px rgba(0,0,0,.55); letter-spacing: .01em; }
 .intent.attack { background: #6e0f24; border-color: #ff5d7e; color: #ffe3e9; }
@@ -100,23 +101,26 @@ html, body { height: 100%; background: #04121f; overflow: hidden;
 .floater { position: absolute; z-index: 30; font-size: 44px; font-weight: 900; color: #ffe08a;
   text-shadow: 0 3px 0 #8a4b00, 0 0 22px rgba(255,170,40,.8); pointer-events: none;
   animation: floatup 1.5s ease-out forwards; transform: translate(-50%,-50%); white-space: nowrap; }
+.floater.still { animation: none; opacity: 1; }
 .floater.hurt { color: #ff8fa5; text-shadow: 0 3px 0 #6e0f24, 0 0 22px rgba(255,60,90,.8); }
 .floater.heal { color: #8fffc9; text-shadow: 0 3px 0 #0d5c38, 0 0 22px rgba(60,255,160,.7); }
 .floater.blocked { color: #bfe9ff; text-shadow: 0 3px 0 #0d3a5c; font-size: 34px; }
 @keyframes floatup { 0% { opacity: 0; margin-top: 26px; scale: .6; } 18% { opacity: 1; scale: 1.15; }
   30% { scale: 1; } 100% { opacity: 0; margin-top: -74px; } }
-.banner { position: absolute; left: 50%; top: 102px; transform: translateX(-50%); z-index: 40;
-  font-size: 29px; font-weight: 900; letter-spacing: .03em; color: #fff3d6; white-space: nowrap;
+.banner { position: absolute; left: 50%; top: 100px; transform: translateX(-50%); z-index: 40;
+  font-size: 27px; font-weight: 900; letter-spacing: .03em; color: #fff3d6; white-space: nowrap;
   background: linear-gradient(90deg, transparent, rgba(146,84,4,.92) 18%, rgba(146,84,4,.92) 82%, transparent);
-  padding: 10px 64px; text-shadow: 0 2px 0 #5c3400, 0 0 26px rgba(255,190,70,.75);
+  padding: 8px 54px; text-shadow: 0 2px 0 #5c3400, 0 0 26px rgba(255,190,70,.75);
   animation: bannerpop .45s cubic-bezier(.2,1.6,.4,1); }
 @keyframes bannerpop { from { scale: .6; opacity: 0; } to { scale: 1; opacity: 1; } }
-.turnhint { text-align: center; font-size: 16px; font-weight: 800; color: #cfeeff; z-index: 5;
-  text-shadow: 0 2px 4px #000; min-height: 22px; }
+.turnhint { position: relative; text-align: center; font-size: 16.5px; font-weight: 800; color: #eaf7ff;
+  z-index: 25; margin: 1px auto 5px; padding: 4px 20px; border-radius: 999px;
+  background: rgba(3,20,34,.88); border: 2px solid rgba(140,220,255,.4);
+  text-shadow: 0 2px 4px #000; min-height: 24px; }
 .turnhint b { color: #ffd97a; }
 
 /* ---------- hand of cards ---------- */
-.handzone { position: relative; z-index: 6; display: flex; align-items: flex-end; gap: 12px; padding: 0 16px 12px; }
+.handzone { position: relative; z-index: 6; display: flex; align-items: flex-end; gap: 10px; padding: 0 14px 10px; }
 .energy { width: 102px; text-align: center; flex: none; }
 .energy .orbs { display: flex; justify-content: center; gap: 5px; margin-bottom: 4px; }
 .orb { width: 30px; height: 30px; border-radius: 50%; border: 3px solid #8a5a00;
@@ -132,14 +136,14 @@ html, body { height: 100%; background: #04121f; overflow: hidden;
   box-shadow: 0 8px 18px rgba(0,0,0,.5); }
 .pile.discard .stack { border-color: rgba(255,157,184,.55);
   background: repeating-linear-gradient(-45deg, #3a1a2c 0 10px, #2c1220 10px 20px); }
-.hand { flex: 1; display: flex; justify-content: center; gap: 8px; }
-.card { width: 144px; height: 194px; flex: none; border-radius: 14px; position: relative; cursor: pointer;
+.hand { flex: 1; display: flex; justify-content: center; gap: 7px; }
+.card { width: 153px; height: 204px; flex: none; border-radius: 14px; position: relative; cursor: pointer;
   padding: 26px 10px 10px; text-align: center; color: #1c1408;
   background: linear-gradient(170deg, #fdf3d0, #f3dfae 60%, #e8cf96);
   border: 4px solid #8a6a2a; box-shadow: 0 12px 24px rgba(0,0,0,.6);
   transition: transform .16s, box-shadow .16s; }
-.card:hover { transform: translateY(-18px) scale(1.05); z-index: 9; }
-.card.selected { transform: translateY(-16px) scale(1.07); border-color: #ff5d7e; z-index: 10;
+.card:hover { transform: translateY(-14px) scale(1.05); z-index: 9; }
+.card.selected { transform: translateY(-9px) scale(1.06); border-color: #ff5d7e; z-index: 10;
   box-shadow: 0 0 0 4px rgba(255,93,126,.5), 0 18px 34px rgba(0,0,0,.65); }
 .card.unaffordable { filter: grayscale(.75) brightness(.72); cursor: not-allowed; }
 .card.unaffordable:hover { transform: none; }
@@ -152,10 +156,10 @@ html, body { height: 100%; background: #04121f; overflow: hidden;
   border: 3px solid #7a4b00; box-shadow: 0 4px 10px rgba(0,0,0,.5); }
 .card .key { position: absolute; top: 6px; right: 9px; font-size: 13px; font-weight: 900; color: rgba(28,20,8,.55);
   border: 2px solid rgba(28,20,8,.35); border-radius: 6px; padding: 0 6px; }
-.card .cname { font-size: 18px; font-weight: 900; line-height: 1.08; min-height: 40px; }
-.card .cicon { font-size: 44px; line-height: 1.15; filter: drop-shadow(0 4px 5px rgba(0,0,0,.35)); }
+.card .cname { font-size: 19px; font-weight: 900; line-height: 1.06; min-height: 40px; }
+.card .cicon { font-size: 42px; line-height: 1.15; filter: drop-shadow(0 4px 5px rgba(0,0,0,.35)); }
 .card .ctype { font-size: 11px; font-weight: 900; letter-spacing: .2em; text-transform: uppercase; opacity: .65; }
-.card .ctext { font-size: 15.5px; font-weight: 700; line-height: 1.22; margin-top: 3px; }
+.card .ctext { font-size: 16px; font-weight: 700; line-height: 1.2; margin-top: 3px; }
 .card .ctext b { color: #8f2a12; }
 .card .rarity { position: absolute; bottom: 7px; left: 0; right: 0; font-size: 10px; font-weight: 900;
   letter-spacing: .26em; text-transform: uppercase; opacity: .6; }
@@ -164,6 +168,10 @@ html, body { height: 100%; background: #04121f; overflow: hidden;
 .card.big .cicon { font-size: 78px; }
 .card.big .ctext { font-size: 20px; }
 .card.big .cost { width: 58px; height: 58px; font-size: 33px; }
+.hand.many .card { width: 117px; height: 178px; padding: 22px 7px 8px; }
+.hand.many .card .cname { font-size: 15.5px; min-height: 34px; }
+.hand.many .card .cicon { font-size: 33px; }
+.hand.many .card .ctext { font-size: 13.5px; }
 .endturn { flex: none; width: 130px; height: 94px; border-radius: 16px; cursor: pointer;
   font-size: 25px; font-weight: 900; color: #2c1a00; line-height: 1.1;
   background: linear-gradient(180deg, #ffe08a, #f5a623); border: 4px solid #7a4b00;

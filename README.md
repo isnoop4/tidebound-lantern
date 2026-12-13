@@ -4,7 +4,7 @@
 [![rank](https://make.fun/badge/best-roguelike-deckbuilder-game-20261212-1600/isnoop4/tidebound-lantern/rank.svg)](https://make.fun/c/best-roguelike-deckbuilder-game-20261212-1600)
 [![reward](https://make.fun/badge/best-roguelike-deckbuilder-game-20261212-1600/isnoop4/tidebound-lantern/reward.svg)](https://make.fun/c/best-roguelike-deckbuilder-game-20261212-1600)
 
-A roguelike deckbuilder for the [make.fun best roguelike deckbuilder game bounty](https://make.fun/c/best-roguelike-deckbuilder-game-20261212-1600).
+A roguelike deckbuilder for the [make.fun best roguelike deckbuilder game bounty](https://make.fun/bounty/best-roguelike-deckbuilder-game-20261212-1600).
 You are the lantern-keeper climbing a flooded, storm-battered tower. Draft cards,
 read enemy intents, chain **💧 Wet + ⚡ lightning** and ignite **🛢️ Oil + 🔥 fire**,
 choose your road on a branching map of battles, elites, events, rests and shops —

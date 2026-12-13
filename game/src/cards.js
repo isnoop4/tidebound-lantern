@@ -69,7 +69,7 @@ export const CARDS = {
   phoenix:  { name: 'Phoenix Wick', cost: 2, type: 'skill', rarity: 'rare', icon: '🦅', target: 'self',
               fx: { heal: 12, draw: 2, exhaust: true }, text: 'Heal <b>12</b>. Draw <b>2</b>. Exhaust.' },
   perfectstorm:{ name: 'Perfect Storm', cost: 2, type: 'attack', rarity: 'rare', icon: '⛈️', target: 'enemy',
-              fx: { dmg: 6, hits: 3, chain: 5 }, text: 'Deal <b>6</b> three times. <b>WET?</b> Chain <b>+5</b>.' },
+              fx: { dmg: 6, hits: 3, chain: 5 }, text: 'Deal <b>6</b> ×3. <b>WET?</b> Chain <b>+5</b>.' },
   lighthouse:{ name: 'Lighthouse Beam', cost: 3, type: 'attack', rarity: 'rare', icon: '🔦', target: 'enemy',
               fx: { dmg: 24, vuln: 2 }, text: 'Deal <b>24</b>. Apply <b>2 Vulnerable</b>.' },
 };
@@ -92,17 +92,22 @@ export function starterDeck() {
     .map((id) => ({ id, up: false }));
 }
 
+const UPGRADE_BUMPS = { dmg: 3, allDmg: 3, block: 4, chain: 3, ignite: 4, igniteAll: 4, heal: 4 };
+
 export function cardDef(card) {
   const base = CARDS[card.id];
   if (!card.up) return base;
   const fx = { ...base.fx };
-  if (fx.dmg) fx.dmg += 3;
-  if (fx.allDmg) fx.allDmg += 3;
-  if (fx.block) fx.block += 4;
-  if (fx.chain) fx.chain += 3;
-  if (fx.ignite) fx.ignite += 4;
-  if (fx.heal) fx.heal += 4;
-  const text = base.text.replace(/<b>(\d+)<\/b>/g, (m, n) => `<b>${Number(n) + 3}</b>`);
+  let text = base.text;
+  // Bump each printed number by the same amount its effect grows, so the
+  // card face never lies (Chain Spark+ really chains for the printed +11).
+  for (const [key, bump] of Object.entries(UPGRADE_BUMPS)) {
+    if (!fx[key]) continue;
+    const before = fx[key];
+    fx[key] += bump;
+    text = text.replace(new RegExp(`(^|[^0-9])${before}(?![0-9])`),
+      (m, lead) => `${lead}${before + bump}`);
+  }
   return { ...base, name: base.name + '+', fx, text };
 }
 

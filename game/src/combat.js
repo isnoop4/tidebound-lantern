@@ -217,7 +217,7 @@ export function checkCombatEnd(G) {
     c.over = true;
     const gold = c.enemies.reduce((sum, e) => sum + e.gold, 0);
     G.gold += gold;
-    G.hp = Math.min(G.maxHp, G.hp + 4 + (G.relics.includes('tidepearl') ? 3 : 0)); // lantern rekindles
+    G.hp = Math.min(G.maxHp, G.hp + 5 + (G.relics.includes('tidepearl') ? 3 : 0)); // lantern rekindles
     G.lastGold = gold;
     sfx.victory(); sfx.coin();
     G.onCombatWon();

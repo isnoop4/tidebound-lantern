@@ -9,6 +9,7 @@ import { startCombat, playCard, endTurn } from './combat.js';
 import { combatHtml, mapHtml, rewardHtml, panelHtml, shopHtml, titleHtml, endHtml, deckHtml } from './render.js';
 import { sfx, setMuted, isMuted } from './audio.js';
 import { stageShot } from './shots.js';
+import { backdropSvg } from './backdrop.js';
 
 export function mulberry32(seed) {
   let a = seed >>> 0;
@@ -129,7 +130,7 @@ function render() {
   else if (G.screen === 'rest') {
     html = panelHtml(G, '🔥 A Dry Landing',
       `Your lantern steadies. Rest here before the climb continues.<br>❤️ ${G.hp}/${G.maxHp} HP · 🃏 ${G.deck.length} cards`,
-      `<button class="bigbtn" data-action="restheal">Rest — heal ${Math.round(G.maxHp * 0.3)} HP</button>
+      `<button class="bigbtn" data-action="restheal">Rest — heal ${Math.round(G.maxHp * 0.35)} HP</button>
        <button class="bigbtn alt" data-action="restupgrade">Forge — upgrade a card</button>`);
   } else if (G.screen === 'event') {
     const buttons = G.event.choices.map((c, i) =>
@@ -139,7 +140,7 @@ function render() {
   const floaters = G.floaters.map((f) =>
     `<div class="floater ${f.cls}" style="left:${f.x}px;top:${f.y}px">${f.text}</div>`).join('');
   const banner = G.banner ? `<div class="banner">${G.banner}</div>` : '';
-  stage.innerHTML = `<div class="sea"></div>${html}${banner}${floaters}`;
+  stage.innerHTML = `${backdropSvg()}<div class="sea"></div>${html}${banner}${floaters}`;
   fitStage();
   if (!G.sticky) {
     clearTimeout(render._t);
@@ -190,7 +191,7 @@ document.getElementById('stage').addEventListener('click', (ev) => {
   }
   else if (action === 'skipreward') backToMap('You leave the cards to the tide. Choose the next room.');
   else if (action === 'restheal') {
-    const healed = Math.min(G.maxHp - G.hp, Math.round(G.maxHp * 0.3));
+    const healed = Math.min(G.maxHp - G.hp, Math.round(G.maxHp * 0.35));
     G.hp += healed; sfx.heal();
     backToMap(`Rested. +${healed} HP (now ${G.hp}/${G.maxHp}). The boss waits above.`);
   }

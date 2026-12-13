@@ -43,10 +43,10 @@ function coverScene(G, helpers) {
   c.energy = 2; c.block = 8; c.str = 1; c.turn = 3; c.selected = 1;
   c.drawPile = c.drawPile.slice(0, 9);
   c.discard = [{ id: 'strike', up: false }, { id: 'guard', up: false }, { id: 'soak', up: false }];
-  G.banner = '⚡ WET + LIGHTNING — CHAIN 11 TO ALL!';
+  G.banner = '⚡ WET + LIGHTNING — CHAIN 14 TO ALL!';
   G.floaters = [
-    { text: '-14', cls: '', x: 610, y: 285, id: 'a' },
-    { text: '+8 🛡️', cls: 'blocked', x: 185, y: 320, id: 'b' },
+    { text: '-14', cls: 'still', x: 618, y: 258, id: 'a' },
+    { text: '+8 🛡️', cls: 'blocked still', x: 178, y: 306, id: 'b' },
   ];
   G.screen = 'combat';
 }
@@ -92,8 +92,8 @@ function bossScene(G, helpers) {
   c.drawPile = c.drawPile.slice(0, 7);
   c.discard = c.discard.concat([{ id: 'strike', up: false }, { id: 'guard', up: false },
     { id: 'soak', up: false }, { id: 'ember', up: false }, { id: 'gale', up: false }]);
-  G.banner = '⚠️ STORM SURGE 23 INCOMING — BLOCK OR BURN HIM DOWN!';
-  G.floaters = [{ text: '-18', cls: '', x: 730, y: 260, id: 'c' }];
+  G.banner = ''; // the boss intent pill itself reads Storm Surge 21
+  G.floaters = [{ text: '-18', cls: 'still', x: 748, y: 238, id: 'c' }];
   G.screen = 'combat';
 }
 
